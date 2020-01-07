@@ -8,3 +8,16 @@
 並且用bleno來開一個藍芽service等手機來連，
 手機一連上樹梅派就發ngrok開的url給手機 > 完成
 
+--------------------------------------------------------------------------------------------------------
+如何讓ngrok在背景執行，並取得url?
+https://stackoverflow.com/questions/27162552/ngrok-running-in-background
+
+as described previously you can run ngrok in background with
+
+./ngrok http 8080 > /dev/null &
+next you can use curl and for example jq a command-line JSON processor.
+
+export WEBHOOK_URL="$(curl http://localhost:4040/api/tunnels | jq ".tunnels[0].public_url")"
+your URL will be accessible from $WEBHOOK_URL env variable and you can use it anywhere.
+
+--------------------------------------------------------------------------------------------------------
