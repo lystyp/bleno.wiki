@@ -34,3 +34,8 @@ curl http://localhost:4040/api/tunnels
      再kill就好囉
 
      !!藍芽被佔住呢?
+
+---------------------------------
+要怎麼讓樹梅派開機時自動執行某個檔案呢?
+http://blog82799.blogspot.com/2016/11/blog-post_7.html
+https://www.raspberrypi-spy.co.uk/2014/05/how-to-autostart-apps-in-rasbian-lxde-desktop/
