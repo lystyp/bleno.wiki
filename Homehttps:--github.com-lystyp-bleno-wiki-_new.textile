@@ -15,9 +15,22 @@ https://stackoverflow.com/questions/27162552/ngrok-running-in-background
 as described previously you can run ngrok in background with
 
 ./ngrok http 8080 > /dev/null &
-next you can use curl and for example jq a command-line JSON processor.
+這個指令就會被警執行了
 
-export WEBHOOK_URL="$(curl http://localhost:4040/api/tunnels | jq ".tunnels[0].public_url")"
-your URL will be accessible from $WEBHOOK_URL env variable and you can use it anywhere.
-
+curl http://localhost:4040/api/tunnels
+在背景執行後，下這個指令可以拿到一個json，裡面有一個public url就是我要的了
 --------------------------------------------------------------------------------------------------------
+
+如果藍芽或是port的資源在背景被占住了，要怎麼釋放呢?
+     !!port被佔住
+     查詢 Port:3000 狀態 
+     sudo netstat -lpn |grep 3000 
+     在終端機輸入此指令後應該會出現下列格式資訊，其中 14230 為你的 PID。
+     tcp6  0  0 :::3000 :::* LISTEN 14320/.node.bin
+     再kill就好囉
+
+     !!ngrok被佔住
+     top | grep ngrok
+     再kill就好囉
+
+     !!藍芽被佔住呢?
